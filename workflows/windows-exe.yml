@@ -1,0 +1,37 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "client/flutter/**"
+      - ".github/workflows/windows-exe.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate Windows platform project
+        working-directory: client/flutter
+        run: flutter create --platforms=windows .
+      - name: Get dependencies
+        working-directory: client/flutter
+        run: flutter pub get
+      - name: Build release
+        working-directory: client/flutter
+        run: flutter build windows --release
+      - name: Package Windows app
+        shell: pwsh
+        run: |
+          $src = "client/flutter/build/windows/x64/runner/Release"
+          if (!(Test-Path $src)) { throw "Windows release output not found: $src" }
+          Compress-Archive -Path "$src/*" -DestinationPath "YouTube-VPN-Windows.zip" -Force
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-vpn-windows
+          path: YouTube-VPN-Windows.zip

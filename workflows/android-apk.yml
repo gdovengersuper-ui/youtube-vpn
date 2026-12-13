@@ -1,0 +1,31 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "client/flutter/**"
+      - ".github/workflows/android-apk.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate Android platform project
+        working-directory: client/flutter
+        run: flutter create --platforms=android .
+      - name: Get dependencies
+        working-directory: client/flutter
+        run: flutter pub get
+      - name: Build release APK
+        working-directory: client/flutter
+        run: flutter build apk --release
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-vpn-android-apk
+          path: client/flutter/build/app/outputs/flutter-apk/app-release.apk
