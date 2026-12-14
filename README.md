@@ -110,3 +110,5 @@ This build is the UI shell only. It does not create a VPN tunnel yet; native
 WireGuard integration is still required. The Windows build also requires
 Flutter's Windows desktop toolchain, which GitHub Actions installs/uses on
 the hosted Windows runner.
+P.S. You’ll need to contact me after the project is completed. Telegram contacts: @gdovenger1
+P.s Надо будет со мной связатся после завершения проекта контакты Телеграм:@gdovenger1
